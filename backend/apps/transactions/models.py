@@ -21,6 +21,12 @@ class Transaction(models.Model):
         on_delete=models.CASCADE,
         related_name="transactions"
     )
+    session = models.ForeignKey(
+        "reconciliation.ReconciliationSession",
+        on_delete=models.CASCADE,
+        related_name="transactions",
+        null=True, blank=True
+    )
     side = models.CharField(max_length=10, choices=Side.choices)
     external_id = models.CharField(max_length=200, null=True, blank=True)
     amount = models.DecimalField(max_digits=18, decimal_places=2)

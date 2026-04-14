@@ -15,7 +15,7 @@ urlpatterns = [
     path("api/v1/auth/", include("apps.authentication.urls")),
     path("api/v1/organizations/", include("apps.tenants.urls")),
     path("api/v1/sources/", include("apps.ingestion.urls")),
-    path("api/v1/sessions/", include("apps.reconciliation.urls")),
+    path("api/v1/organizations/", include("apps.reconciliation.urls")),
     path("api/v1/matches/", include("apps.matching.urls")),
     path("api/v1/rules/", include("apps.rules.urls")),
     path("api/v1/audit/", include("apps.audit.urls")),
