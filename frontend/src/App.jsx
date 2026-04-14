@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import PrivateRoute from './components/PrivateRoute'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
+import SessionDetailPage from './pages/SessionDetailPage'
 
 const queryClient = new QueryClient()
 
@@ -16,6 +17,9 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/dashboard" element={
               <PrivateRoute><DashboardPage /></PrivateRoute>
+            } />
+            <Route path="/sessions/:sessionId" element={
+              <PrivateRoute><SessionDetailPage /></PrivateRoute>
             } />
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
