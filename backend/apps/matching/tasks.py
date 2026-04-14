@@ -19,6 +19,11 @@ def run_matching_session(self, session_id: str):
         session.status = ReconciliationSession.Status.PROCESSING
         session.save(update_fields=["status"])
 
+        # Limpa matches anteriores para permitir re-processamento
+        from apps.transactions.models import Transaction
+        MatchResult.objects.filter(session=session).delete()
+        Transaction.objects.filter(session=session).update(status=Transaction.Status.UNMATCHED)
+
         emit(
             organization=session.organization,
             event_type="SESSION_PROCESSING_STARTED",
