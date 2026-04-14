@@ -10,6 +10,7 @@ def run_matching_session(self, session_id: str):
     from apps.reconciliation.models import ReconciliationSession, MatchResult
     from apps.transactions.models import Transaction
     from apps.matching.pipeline import MatchingPipeline
+    from apps.audit.service import emit
 
     logger.info("matching_started", session_id=session_id)
 
@@ -17,6 +18,14 @@ def run_matching_session(self, session_id: str):
         session = ReconciliationSession.objects.get(id=session_id)
         session.status = ReconciliationSession.Status.PROCESSING
         session.save(update_fields=["status"])
+
+        emit(
+            organization=session.organization,
+            event_type="SESSION_PROCESSING_STARTED",
+            entity_type="ReconciliationSession",
+            entity_id=session.id,
+            payload={"session_name": session.name},
+        )
 
         bank_txs = list(Transaction.objects.filter(session=session, side=Transaction.Side.BANK))
         book_txs = list(Transaction.objects.filter(session=session, side=Transaction.Side.BOOK))
@@ -40,7 +49,7 @@ def run_matching_session(self, session_id: str):
                     Transaction.Status.MATCHED if auto
                     else Transaction.Status.PENDING_REVIEW
                 )
-                MatchResult.objects.create(
+                match = MatchResult.objects.create(
                     session=session,
                     bank_tx=bank_tx,
                     book_tx=book_tx,
@@ -53,6 +62,19 @@ def run_matching_session(self, session_id: str):
                 bank_tx.save(update_fields=["status"])
                 book_tx.status = tx_status
                 book_tx.save(update_fields=["status"])
+
+                emit(
+                    organization=session.organization,
+                    event_type="MATCH_AUTO_APPROVED" if auto else "MATCH_PENDING_REVIEW",
+                    entity_type="MatchResult",
+                    entity_id=match.id,
+                    payload={
+                        "confidence": str(score.total),
+                        "matched_by": score.matcher,
+                        "bank_tx_id": str(bank_tx.id),
+                        "book_tx_id": str(book_tx.id),
+                    },
+                )
                 if auto:
                     matched_count += 1
             else:
@@ -61,6 +83,14 @@ def run_matching_session(self, session_id: str):
 
         session.status = ReconciliationSession.Status.REVIEW
         session.save(update_fields=["status"])
+
+        emit(
+            organization=session.organization,
+            event_type="SESSION_REVIEW_READY",
+            entity_type="ReconciliationSession",
+            entity_id=session.id,
+            payload={"matched": matched_count, "total": len(bank_txs)},
+        )
 
         logger.info("matching_completed", session_id=session_id, matched=matched_count, total=len(bank_txs))
         return {"matched": matched_count, "total": len(bank_txs)}
