@@ -28,7 +28,15 @@ class ParseResult:
 
 
 def _parse_amount(value: str) -> Decimal:
-    cleaned = value.strip().replace("R$", "").replace(" ", "").replace(".", "").replace(",", ".")
+    cleaned = value.strip().replace("R$", "").replace(" ", "")
+    # Detecta formato: se tem vírgula como decimal (PT-BR: 1.234,56)
+    if "," in cleaned and "." in cleaned:
+        # Formato PT-BR: 1.234,56 → remove ponto, troca vírgula por ponto
+        cleaned = cleaned.replace(".", "").replace(",", ".")
+    elif "," in cleaned and "." not in cleaned:
+        # Só vírgula: 1234,56 → troca por ponto
+        cleaned = cleaned.replace(",", ".")
+    # Se só tem ponto (1234.56 ou 3200.00) → deixa como está
     return Decimal(cleaned)
 
 
