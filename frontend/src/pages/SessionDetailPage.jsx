@@ -108,6 +108,12 @@ export default function SessionDetailPage() {
           >
             {startMatching.isPending ? 'Processing...' : 'Run Matching'}
           </button>
+          <button
+            style={{ ...S.btnGhost, marginLeft: '8px' }}
+            onClick={() => navigate(`/sessions/${sessionId}/review`)}
+          >
+            REVIEW MATCHES
+          </button>
         </div>
 
         <div style={S.grid}>

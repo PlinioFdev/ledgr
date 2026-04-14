@@ -5,6 +5,7 @@ import PrivateRoute from './components/PrivateRoute'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
 import SessionDetailPage from './pages/SessionDetailPage'
+import MatchReviewPage from './pages/MatchReviewPage'
 
 const queryClient = new QueryClient()
 
@@ -21,7 +22,10 @@ export default function App() {
             <Route path="/sessions/:sessionId" element={
               <PrivateRoute><SessionDetailPage /></PrivateRoute>
             } />
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="/sessions/:sessionId/review" element={
+              <PrivateRoute><MatchReviewPage /></PrivateRoute>
+            } />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

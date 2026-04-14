@@ -89,3 +89,19 @@ class SessionStatsView(APIView):
             ).count(),
             "match_rate": round((matched / total * 100), 2) if total > 0 else 0,
         })
+
+
+class MatchResultListView(generics.ListAPIView):
+    permission_classes = [IsAuthenticated]
+    serializer_class = MatchResultSerializer
+
+    def get_queryset(self):
+        org = get_org_or_404(self.request, self.kwargs["slug"])
+        session = get_object_or_404(
+            ReconciliationSession,
+            id=self.kwargs["session_id"],
+            organization=org,
+        )
+        return MatchResult.objects.filter(session=session).select_related(
+            "bank_tx", "book_tx"
+        )
