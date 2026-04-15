@@ -48,7 +48,7 @@ class MatchingPipeline:
                     best_tx = candidate
                     best_score = score
 
-        if best_tx is None:
+        if best_tx is None or best_score.total < Decimal("40"):
             return None
         return best_tx, best_score
 
