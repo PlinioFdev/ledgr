@@ -2,6 +2,24 @@
 
 > Month-end close in minutes, not days.
 
+---
+
+## Screenshots
+
+### Login
+![Login](docs/screenshots/login.png)
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Session Detail
+![Session Detail](docs/screenshots/session-detail.png)
+
+### Match Review — Explain Mode
+![Match Review](docs/screenshots/match-review.png)
+
+---
+
 ![CI](https://img.shields.io/badge/tests-30%20passing-4caf7d?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.12-blue?style=flat-square)
 ![Django](https://img.shields.io/badge/django-4.2-green?style=flat-square)
