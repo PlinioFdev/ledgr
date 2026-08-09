@@ -47,12 +47,6 @@ LEDGR does.
 
 ---
 
-## Live Demo
-
-> Coming soon — deploy in progress
-
----
-
 ## Architecture
 ```
 ┌─────────────────────────────────────────┐
@@ -102,7 +96,7 @@ Each organization is fully isolated. The `TenantMiddleware` injects the org into
 ## Getting Started
 
 ```bash
-git clone https://github.com/PlinioFDev/ledgr.git
+git clone https://github.com/PlinioFdev/ledgr.git
 cd ledgr
 cp .env.example .env
 docker compose up -d
@@ -169,7 +163,7 @@ ledgr/
 
 **Plinio** — Full Stack Developer (Python / Django / React)
 
-[GitHub](https://github.com/PlinioFDev) · [LinkedIn](#) · [Upwork](#)
+[GitHub](https://github.com/PlinioFdev) · [Upwork](https://www.upwork.com/freelancers/~0149a1a4c39daaeca2)
 
 ---
 
